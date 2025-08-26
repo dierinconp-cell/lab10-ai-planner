@@ -1,0 +1,50 @@
+:root { --bg: #0b0d12; --panel: #0f1218; --soft: #151924; --text: #e8ecf1; --muted: #a6b0c2; --accent: #6aa4ff; --accent-2: #9b7bff; }
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: var(--bg); color: var(--text); }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+
+.app-shell { display: flex; flex-direction: column; min-height: 100%; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)); border-bottom: 1px solid rgba(255,255,255,0.06); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 10; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.2px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2)); box-shadow: 0 0 20px rgba(106,164,255,0.8); }
+.spacer { flex: 1; }
+.shell-body { flex: 1; padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* Main page */
+.card { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 16px; transition: transform 0.15s ease, box-shadow 0.2s ease; }
+.card:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+.btn { transition: transform 0.08s ease, box-shadow 0.2s ease; }
+.btn:active { transform: translateY(1px); }
+.projects-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.title { font-size: 18px; font-weight: 600; }
+
+.project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.project-item { background: var(--soft); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.project-item h3 { margin: 0; font-size: 16px; }
+.muted { color: var(--muted); font-size: 13px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.btn { background: linear-gradient(180deg, rgba(106,164,255,0.25), rgba(106,164,255,0.15)); color: var(--text); border: 1px solid rgba(106,164,255,0.45); border-radius: 10px; padding: 8px 12px; font-weight: 500; }
+.btn.secondary { background: transparent; border-color: rgba(255,255,255,0.12); }
+
+/* Project page */
+.project-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; height: calc(100vh - 64px); }
+.board { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden; position: relative; }
+.canvas { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 24px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 24px); }
+.node { transition: box-shadow 0.2s ease; }
+.node:hover { box-shadow: 0 10px 26px rgba(0,0,0,0.45) !important; }
+.toolbar { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); padding: 8px; border-radius: 12px; backdrop-filter: blur(8px); }
+
+.chat { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+.chat-header { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; }
+.chat-messages { overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; }
+.msg.user { background: rgba(106,164,255,0.15); border: 1px solid rgba(106,164,255,0.4); align-self: flex-end; }
+.msg.ai { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+.chat-input input { flex: 1; background: var(--soft); border: 1px solid rgba(255,255,255,0.08); color: var(--text); border-radius: 10px; padding: 10px 12px; }
+
+@media (max-width: 1080px) { .shell-body { padding: 16px; } .project-layout { grid-template-columns: 1fr; height: auto; } }
+
+
